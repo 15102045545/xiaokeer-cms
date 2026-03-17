@@ -1,0 +1,76 @@
+<Window x:Class="XiaokeerCms.Views.ImportProgressDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="托管进度"
+        Height="280" Width="500"
+        MinHeight="280" MinWidth="400"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        WindowStyle="ToolWindow">
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- 当前正在处理的文件 -->
+        <TextBlock Grid.Row="0" x:Name="CurrentFileText"
+                   Text="准备开始..."
+                   FontSize="13" Foreground="#333"
+                   TextTrimming="CharacterEllipsis"
+                   Margin="0,0,0,12"/>
+
+        <!-- 进度条 -->
+        <ProgressBar Grid.Row="1" x:Name="ImportProgressBar"
+                     Height="22" Minimum="0" Maximum="100" Value="0"
+                     Margin="0,0,0,12"/>
+
+        <!-- 统计信息 -->
+        <WrapPanel Grid.Row="2" Margin="0,0,0,8">
+            <TextBlock Text="预期托管: " Foreground="#666" FontSize="12"/>
+            <TextBlock x:Name="TotalCountText" Text="0" FontWeight="SemiBold" FontSize="12"/>
+            <TextBlock Text=" 个文件" Foreground="#666" FontSize="12" Margin="0,0,16,0"/>
+
+            <TextBlock Text="成功: " Foreground="Green" FontSize="12"/>
+            <TextBlock x:Name="SuccessCountText" Text="0" Foreground="Green" FontWeight="SemiBold" FontSize="12"/>
+            <TextBlock Text=" 个" Foreground="Green" FontSize="12" Margin="0,0,16,0"/>
+
+            <TextBlock Text="失败: " Foreground="Red" FontSize="12"/>
+            <TextBlock x:Name="FailCountText" Text="0" Foreground="Red" FontWeight="SemiBold" FontSize="12"/>
+            <TextBlock Text=" 个" Foreground="Red" FontSize="12"/>
+        </WrapPanel>
+
+        <!-- ~1~ 耗时 @1@ -->
+        <!-- <TextBlock Grid.Row="3" x:Name="ElapsedTimeText" -->
+        <!--            Text="已耗时: 00:00" -->
+        <!--            FontSize="12" Foreground="#666" -->
+        <!--            Margin="0,0,0,12"/> -->
+
+        <!-- 耗时 -->
+        <TextBlock Grid.Row="3" x:Name="ElapsedTimeText"
+                   Text="已耗时: 00:00.000"
+                   FontSize="12" 
+                   Foreground="#666"
+                   FontFamily="Consolas, SimSun, monospace" 
+                   Margin="0,0,0,12"/>
+        
+        <!-- 提示信息 -->
+        <TextBlock Grid.Row="4" x:Name="WarningText"
+                   Text="请勿关闭此窗口，以免托管中途被打断"
+                   FontSize="11" Foreground="#999"
+                   VerticalAlignment="Bottom"
+                   Margin="0,0,0,8"/>
+
+        <!-- 确认按钮 -->
+        <Button Grid.Row="5" x:Name="CloseButton"
+                Content="确认" Click="OnCloseClick"
+                IsEnabled="False"
+                HorizontalAlignment="Right"
+                Padding="20,6" FontSize="13"/>
+    </Grid>
+</Window>

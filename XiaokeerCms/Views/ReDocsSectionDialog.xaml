@@ -1,0 +1,38 @@
+<Window x:Class="XiaokeerCms.Views.ReDocsSectionDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="修改 DocsSection"
+        Height="180"
+        Width="400"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        WindowStyle="ToolWindow">
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="输入新的文档栏名称:" Margin="0,0,0,5"/>
+
+        <TextBox Grid.Row="1"
+                 x:Name="DocsSectionTextBox"
+                 Text="{Binding NewDocsSection, UpdateSourceTrigger=PropertyChanged}"
+                 Margin="0,0,0,5"
+                 FocusManager.FocusedElement="{Binding RelativeSource={RelativeSource Self}}"/>
+
+        <TextBlock Grid.Row="2" Text="只允许英文、数字" Margin="0,0,0,10" Foreground="Gray" FontSize="11"/>
+
+        <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Content="OK"
+                    Command="{Binding OKCommand}"
+                    Width="80"
+                    Margin="0,0,10,0"/>
+            <Button Content="Cancel"
+                    Command="{Binding CancelCommand}"
+                    Width="80"/>
+        </StackPanel>
+    </Grid>
+</Window>

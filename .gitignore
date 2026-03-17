@@ -1,0 +1,119 @@
+﻿# ===============================================
+# xiaokeer
+# ===============================================
+.xiaokeer/
+.idea/
+.claude
+AGENTS.md
+CLAUDE.md
+
+# ===============================================
+# .NET & WPF 核心构建产物
+# ===============================================
+# 忽略构建输出文件夹 (Bin 和 Obj)
+[Bb]in/
+[Oo]bj/
+# 忽略用户特定文件
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+Publish
+Publish/
+
+node_modules/
+
+# 忽略 Visual Studio 缓存/选项目录
+.vs/
+# 旧版 Visual Studio
+.vscode/
+
+# ===============================================
+# NuGet 包管理
+# ===============================================
+# 忽略 NuGet Packages 文件夹 (如果恢复包很容易，通常忽略以减小仓库体积)
+**/packages/*
+!**/packages/build/
+# 忽略项目特定的包配置
+*.nuget.props
+*.nuget.targets
+
+# ===============================================
+# .NET Core / .NET 5+ 特定文件
+# ===============================================
+# 忽略项目片段文件 (生成的)
+project.fragment.lock.json
+artifacts/
+
+# ===============================================
+# ReSharper (如果团队使用)
+# ===============================================
+_*.[Rr]e[Ss]harper
+*.DotSettings.user
+
+# ===============================================
+# Visual Studio Code / 其他 IDE
+# ===============================================
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+# ===============================================
+# Windows / WPF 系统文件
+# ===============================================
+# Windows 缩略图数据库
+Thumbs.db
+ehthumbs.db
+ehthumbs_vista.db
+
+# Windows 链接文件
+*.lnk
+
+# Windows 资源管理器桌面.ini 配置文件
+Desktop.ini
+
+# 回收站
+$RECYCLE.BIN/
+
+# ===============================================
+# 构建结果 (可执行文件和库)
+# ===============================================
+# 通常我们提交源码，而不提交编译后的 dll 或 exe
+# 如果您需要发布 Release 版本到 Git，可以删除下面几行
+*.exe
+*.dll
+*.pdb
+*.ilk
+*.meta
+*.obj
+*.iobj
+*.pch
+*.pdb
+*.ipdb
+*.pgc
+*.pgd
+*.rsp
+*.sbr
+*.tlb
+*.tli
+*.tlh
+*.tmp
+*.tmp_proj
+*_wpftmp.csproj
+*.log
+*.tlog
+*.vspscc
+*.vssscc
+.builds
+*.pidb
+*.svclog
+*.scc
+
+# ===============================================
+# 测试结果
+# ===============================================
+TestResult/
+[Nn]Unit.VisualStudio.TestAdapter.dll
+[Nn]Unit.TestAdapter.dll
